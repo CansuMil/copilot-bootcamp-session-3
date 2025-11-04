@@ -11,6 +11,12 @@ function TaskList({ onEdit }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const PRIORITY_COLORS = {
+    P1: '#d32f2f', // Red
+    P2: '#ff9800', // Orange  
+    P3: '#9e9e9e'  // Gray
+  };
+
   useEffect(() => {
     fetchTasks();
   }, []);
@@ -203,6 +209,23 @@ function TaskList({ onEdit }) {
                 gap: 1
               }}
             >
+              {task.priority && (
+                <Chip
+                  label={task.priority}
+                  size="small"
+                  sx={{
+                    height: 20,
+                    fontSize: '0.7rem',
+                    fontWeight: 600,
+                    backgroundColor: PRIORITY_COLORS[task.priority] || PRIORITY_COLORS.P3,
+                    color: 'white',
+                    minWidth: 32,
+                    '& .MuiChip-label': {
+                      px: 1
+                    }
+                  }}
+                />
+              )}
               {task.due_date && (
                 <Chip
                   icon={<EventIcon sx={{ fontSize: 14 }} />}
