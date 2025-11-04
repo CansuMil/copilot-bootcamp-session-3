@@ -126,7 +126,7 @@ app.get('/api/tasks/:id', (req, res) => {
 });
 
 // PUT /api/tasks/:id (edit)
-app.put('/api/tasks/:id', (req, res) => {
+app.put('/api/items/:id', (req, res) => {
   try {
     const { title, description, due_date, priority } = req.body;
     if (!title || typeof title !== 'string' || title.trim() === '') {
